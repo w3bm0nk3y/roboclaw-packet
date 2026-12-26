@@ -1,0 +1,6 @@
+# rustup reads this file and installs what is listed here.
+# thumbv6m-none-eabi is the no_std target used to prove the core builds without std (SPEC.md 6.4).
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+targets = ["thumbv6m-none-eabi"]

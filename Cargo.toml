@@ -1,0 +1,25 @@
+[package]
+name = "roboclaw-packet"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Unofficial driver for Basicmicro RoboClaw motor controllers over packet serial"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/w3bm0nk3y/roboclaw-packet"
+keywords = ["roboclaw", "basicmicro", "motor", "robotics", "no-std"]
+categories = ["embedded", "hardware-support", "no-std"]
+
+[features]
+default = ["std", "serialport"]
+# Enables the parts that need the Rust standard library.
+std = []
+# Transport over a serial device (USB CDC or TTL UART). Needs std.
+serialport = ["std", "dep:serialport"]
+
+[dependencies]
+# default-features = false keeps bitflags no_std (its "std" feature is off).
+bitflags = { version = "2.13", default-features = false }
+# default-features = false drops the "libudev" feature. That feature is only used for
+# port enumeration. This crate opens a port by path, so it is not needed, and the build
+# then has no system library dependency.
+serialport = { version = "4.10", optional = true, default-features = false }

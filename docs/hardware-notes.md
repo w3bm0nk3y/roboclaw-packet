@@ -1,0 +1,69 @@
+# Hardware notes
+
+Findings from the physical RoboClaw. This file is the record required by `SPEC.md` sections 3, 9, and 13.2.
+
+Rules for this file:
+
+- Only results from a real run on hardware go here. No expected or assumed values.
+- Every entry has a date and says how it was observed (command output, Motion Studio screen, scope, meter).
+- Cite manual page numbers. Do not copy manual prose.
+- Where the hardware differs from the manual, say so explicitly in the entry.
+
+## Unit under test
+
+Mirror of the `SPEC.md` section 4 table. Fill in during M0.
+
+| Item | Value | How observed | Date |
+|---|---|---|---|
+| RoboClaw model | TBD | | |
+| Firmware version string | TBD | | |
+| Host | TBD | | |
+| Device path | TBD | | |
+| Control mode | TBD | | |
+| Packet address | TBD | | |
+| Motor supply voltage | TBD | | |
+| Encoder counts, QPPS per channel | TBD | | |
+
+## Manual ambiguities (SPEC.md section 9)
+
+State is one of: open, confirmed (working assumption holds), differs (hardware disagrees with the working assumption).
+
+| ID | Commands | State | Result on hardware | Date |
+|---|---|---|---|---|
+| A1 | 90 | open | | |
+| A2 | 18, 19, 30, 31 | open | | |
+| A3 | 49 | open | | |
+| A4 | 73 | open | | |
+| A5 | 98, 99 | open | | |
+| A6 | 97, 161 | open (out of v0.1 scope, note only) | | |
+| A7 | 21 | open | | |
+| A8 | 24, 25, 82, 83, 100, 101 | open | | |
+| A9 | all write commands | open | | |
+| A10 | all in-scope commands | open | | |
+
+## Golden vector confirmation
+
+The byte vectors in `SPEC.md` section 13.1 were computed, not captured. M2 confirms them against the unit.
+
+| Vector | State | Date |
+|---|---|---|
+| Request frames accepted by the unit (0xFF ack) | open | |
+| Response CRC computed over address, command, data | open | |
+
+## Timing measurements
+
+Read timeout tuning (SPEC.md section 10). Record link type, command, and measured round-trip times.
+
+| Date | Link | Command | Samples | Min | Median | Max | Notes |
+|---|---|---|---|---|---|---|---|
+
+## Supported command set on this firmware
+
+Filled in by the A10 probe. One row per in-scope command that does not behave as documented. Commands not listed here behaved as the manual describes.
+
+| Cmd | Observed behavior | Date |
+|---|---|---|
+
+## HIL run log
+
+Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.

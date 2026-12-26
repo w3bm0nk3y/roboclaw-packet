@@ -1,0 +1,5 @@
+# Build output
+/target
+
+# Vendor manual and anything derived from it. Copyrighted, never commit (SPEC.md section 3).
+docs/vendor/
