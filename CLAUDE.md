@@ -58,6 +58,13 @@ Git:
 
 - Commit locally as work progresses. Push to GitHub only when the owner asks (section 15). The GitHub repo is public.
 - Never publish to crates.io without the owner asking.
+- Every commit is authored and committed as the owner. No `Co-Authored-By` trailer on any commit. Before the first commit in a new clone or container, set the identity for this repo:
+  ```
+  git config user.name "w3bm0nk3y"
+  git config user.email "654090+w3bm0nk3y@users.noreply.github.com"
+  ```
+  Check with `git log -1 --format='%an <%ae> | %cn <%ce>'` after committing.
+- Pushes and pull requests go out under the owner's GitHub account. Confirm with `gh api user --jq .login` (expect `w3bm0nk3y`) before the first push or PR of a session. If it reports anything else, stop and tell the owner.
 
 ## Code style
 
