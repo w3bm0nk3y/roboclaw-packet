@@ -15,8 +15,8 @@ Mirror of the `SPEC.md` section 4 table. Fill in during M0.
 
 | Item | Value | How observed | Date |
 |---|---|---|---|
-| RoboClaw model | TBD | | |
-| Firmware version string | TBD | | |
+| RoboClaw model | 2x15a (Motion Studio device list; board label not yet read) | Motion Studio screenshot | 2026-12-27 |
+| Firmware version string | Firmware 4.2.8 per Motion Studio; command 21 string not yet read | Motion Studio Firmware Version field | 2026-12-27 |
 | Host | TBD | | |
 | Device path | TBD | | |
 | Control mode | TBD | | |
@@ -39,7 +39,7 @@ State is one of: open, confirmed (working assumption holds), differs (hardware d
 | A7 | 21 | open | | |
 | A8 | 24, 25, 82, 83, 100, 101 | open | | |
 | A9 | all write commands | open | | |
-| A10 | all in-scope commands | open | | |
+| A10 | all in-scope commands | open; applies: unit runs 4.2.8, older than the manual's 4.3.0 | | |
 
 ## Golden vector confirmation
 
@@ -67,3 +67,11 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 ## HIL run log
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
+
+### 2026-12-27, Motion Studio, first look (owner screenshot)
+
+- Windows PC, Motion Studio. Device list entry: `Roboclaw 2x15a (COM5) (128)`.
+- Unit listed but not yet connected (Connect Selected Unit not yet clicked): monitored fields blank, General Settings greyed out. The green status indicators therefore say nothing yet.
+- Firmware Version 4.2.8. Firmware Available 4.4.9. Not updated.
+- 4.2.8 is older than the manual's stated range ("Firmware 4.3.0 and Newer", p1). SPEC section 4 and ambiguity A10 apply.
+- The `(128)` in the device list matches the packet address shown the same way in the manual's screenshots (p19). Inferred from the screenshot format only; packet address stays TBD until read in General Settings.
