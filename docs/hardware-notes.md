@@ -21,7 +21,7 @@ Mirror of the `SPEC.md` section 4 table. Fill in during M0.
 | Device path | TBD | | |
 | Control mode | TBD | | |
 | Packet address | TBD | | |
-| Motor supply voltage | TBD | | |
+| Motor supply voltage | 19.9 V per legacy Motion Studio Main Battery field; battery nominal and meter reading not yet recorded | Motion Studio screenshot | 2026-12-28 |
 | Encoder counts, QPPS per channel | TBD | | |
 
 ## Manual ambiguities (SPEC.md section 9)
@@ -67,6 +67,16 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 ## HIL run log
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
+
+### 2026-12-28, legacy Motion Studio, connected (owner screenshot)
+
+- Legacy Motion Studio connected (button reads Disconnect Selected Unit). Link shows 239.85 Kbps.
+- Model 2x15a. Version 4.2.8. Firmware Version 4.2.8, Firmware Available 4.2.8: legacy Motion Studio offers nothing newer for this unit.
+- Main Battery 19.9 V. Logic Battery 2.0 V (Logic Battery Low indicator green). Whether a separate logic supply is wired is not recorded; guess: none.
+- Temperature1 24.3, Temperature2 24.4. The unit reports a second temperature (relevant to command 83, "supported units only").
+- Motors idle: M1/M2 Amps 0, Encoders 0, Speeds 0. All status indicators green.
+- Consequence: the firmware line available for this hardware stops at 4.2.8, below the manual's 4.3.0. Ambiguity A10 covers every in-scope command.
+- Control mode and packet address: not yet read (General Settings).
 
 ### 2026-12-28, Motion Studio, firmware update attempt (owner screenshot)
 
