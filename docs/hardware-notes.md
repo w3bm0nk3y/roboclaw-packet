@@ -68,6 +68,13 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
 
+### 2026-12-28, Motion Studio, firmware update attempt (owner screenshot)
+
+- Clicked Update with Firmware Available 4.4.9. Motion Studio refused with a "Device Compatibility" dialog: the device `RC15AV5D32KULDR` is not compatible with this version of Motion Studio. The dialog points to a legacy version of Motion Studio on basicmicro.com.
+- Firmware Version still shows 4.2.8 and the Progress bar is empty, so the update appears not to have started. Confirm with command 21 on the Pi.
+- The unit still was not connected (General Settings greyed out). Whether this Motion Studio version can connect to it at all is not yet known.
+- Consequence: the current Motion Studio cannot move this unit into the manual's documented range (4.3.0 and newer). Whether any firmware at or above 4.3.0 exists for this hardware is unknown.
+
 ### 2026-12-27, Motion Studio, first look (owner screenshot)
 
 - Windows PC, Motion Studio. Device list entry: `Roboclaw 2x15a (COM5) (128)`.
