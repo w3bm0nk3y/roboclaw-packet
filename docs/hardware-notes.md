@@ -68,6 +68,13 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
 
+### 2026-12-28, 4S battery available (owner statement)
+
+- Owner has a small 4S LiPo battery normally used with this setup. Capacity and C rating not recorded.
+- A battery absorbs regenerative energy, which addresses the power-supply concern in the entry below (Rev 5.6 p10; R6 p11).
+- Rev 5.6 p37: the 4 Cell battery cutoff preset cuts off at 12 V. Auto detect samples the voltage at power up or reset and needs a properly charged battery (p38). The unit is currently set to Use User Settings with Min Main Battery 6.0, which does not protect a 4S pack.
+- Not yet recorded: whether the battery replaces the adapter or runs in parallel with it, and the battery's voltage under Motion Studio and a meter.
+
 ### 2026-12-28, main supply (owner statement)
 
 - Main power is a ToolkitRC AC adapter, rated output 19.5 V 9.23 A. Not a battery.
