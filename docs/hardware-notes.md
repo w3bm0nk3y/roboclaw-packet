@@ -21,7 +21,7 @@ Mirror of the `SPEC.md` section 4 table. Fill in during M0.
 | Device path | TBD | | |
 | Control mode | Packet Serial | Legacy Motion Studio, General Settings | 2026-12-28 |
 | Packet address | 128 (0x80) | Legacy Motion Studio, General Settings | 2026-12-28 |
-| Motor supply voltage | 19.9 V per legacy Motion Studio Main Battery field; battery nominal and meter reading not yet recorded | Motion Studio screenshot | 2026-12-28 |
+| Motor supply voltage | ToolkitRC AC adapter (switching supply), rated 19.5 V 9.23 A output. Motion Studio reads 19.9 V. Multimeter reading not yet recorded. No battery, no voltage clamp. | Owner statement; legacy Motion Studio | 2026-12-28 |
 | Encoder counts, QPPS per channel | TBD | | |
 
 ## Manual ambiguities (SPEC.md section 9)
@@ -67,6 +67,15 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 ## HIL run log
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
+
+### 2026-12-28, main supply (owner statement)
+
+- Main power is a ToolkitRC AC adapter, rated output 19.5 V 9.23 A. Not a battery.
+- Rev 5.6 on power supplies: most switching supplies cannot absorb regenerative energy and may drop out, leaving the controller in an unsafe state (p10). Voltage limits only protect the supply; a voltage clamp circuit is required when a power supply is the main source (p38, p46, p47). R6 p11 and p34 say the same, and name a battery in parallel as the other option.
+- Current settings do not follow that guidance: Min Main Battery 6.0, Max Main Battery 24.1 (auto), no clamp configured (S4, S5, CTRL1, CTRL2 all disabled). Rev 5.6 p38 suggests limits about 2 V below and above the supply voltage.
+- Adapter current 9.23 A is below the configured Max Current of 30.0 A per motor.
+- No separate logic supply (logic reads 2.0 to 2.3 V). Rev 5.6 p9 warns of brownouts under heavy load without a logic battery.
+- Read-only work (M0 to M3) is unaffected. Motion (M4, M5) needs the owner's decision on regen handling first.
 
 ### 2026-12-28, legacy Motion Studio, all settings screens (owner screenshots)
 
