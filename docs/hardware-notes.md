@@ -19,8 +19,8 @@ Mirror of the `SPEC.md` section 4 table. Fill in during M0.
 | Firmware version string | Firmware 4.2.8 per Motion Studio; command 21 string not yet read | Motion Studio Firmware Version field | 2026-12-27 |
 | Host | TBD | | |
 | Device path | TBD | | |
-| Control mode | TBD | | |
-| Packet address | TBD | | |
+| Control mode | Packet Serial | Legacy Motion Studio, General Settings | 2026-12-28 |
+| Packet address | 128 (0x80) | Legacy Motion Studio, General Settings | 2026-12-28 |
 | Motor supply voltage | 19.9 V per legacy Motion Studio Main Battery field; battery nominal and meter reading not yet recorded | Motion Studio screenshot | 2026-12-28 |
 | Encoder counts, QPPS per channel | TBD | | |
 
@@ -67,6 +67,25 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 ## HIL run log
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
+
+### 2026-12-28, legacy Motion Studio, all settings screens (owner screenshots)
+
+Baseline of the unit's stored settings before any crate code touched it. Settings tests restore to these values (SPEC 11.6).
+
+- Device Status: Model 2x15a, Version 4.2.8, Firmware Available 4.2.8. Main Battery 19.9 V, Logic Battery 2.3 V. Temperature1 26.5 to 26.6, Temperature2 26.5 to 26.6. Amps, encoders, speeds 0. All indicators green.
+- Setup: Control Mode Packet Serial. Swap Mode/Lipo buttons, Swap Encoder Channels, Multi-Unit Mode, USB to TTL Relay Mode all off. USB Serial Number empty.
+- Serial: Packet Serial Address 128. Baudrate 38400. Timeout 0.0 s (serial timeout disabled).
+- Battery: Autodetect Max Main Battery Plus on, 2.0 V. Battery Cutoff: Use User Settings. Max Main Battery 24.1 (greyed, auto). Min Main Battery 6.0. Main Battery Offset 0.0. Max Logic Battery 34.0. Min Logic Battery 5.5. Logic Battery Offset 0.0.
+- RC/Analog options: all greyed (not applicable in Packet Serial). Fwd/Rev deadband 2.4 %, Fwd/Rev max 100.0 % on S1 and S2.
+- Motors (M1 / M2 identical): Reverse off. PWM Mode Inductive Load. Max Current 30.0 A. Max Regen -30.0. Idle Delay 1.0. Idle Mode Free Wheeling. Default Speed 100.0 %. Default Accel 2000.0. Default Decel 2000.0.
+- I/O: Encoder 1 and 2 Mode Quadrature, not inverted. S3 Mode Default. S4 and S5 Disabled (duty 20.0 %, timeout 10.0). CTRL1 and CTRL2 Mode Disabled, value 0.0.
+- Velocity Settings (M1 / M2): P, I, D all 0.00000. QPPS 0. Error Limit 0.
+- Position Settings (M1 / M2): velocity P, I, D 0, QPPS 0. Position P, I, D 0. Max I 0, Deadzone 0, Min Pos 0, Max Pos 0, Error Limit 0.
+- Observations:
+  - This unit has CTRL1/CTRL2 output settings. That supports Rev 5.6's reading of cmds 100 and 103 as CTRL writes on this hardware (A13). Not yet probed.
+  - Motion Studio 4.2.8-era exposes a serial Timeout setting, so the firmware has a serial timeout feature. Whether it is reachable through cmds 14/15 is still unprobed (A11).
+  - Velocity PID and QPPS are all zero, unlike the defaults Rev 5.6 p89 lists (QPPS 44000, P 0x00010000). Closed-loop speed commands (35 to 40) are not meaningful until QPPS is measured and PID tuned (M5).
+  - Serial timeout is currently disabled. Motors would not stop on host loss until a timeout is set (SPEC 11.2).
 
 ### 2026-12-28, legacy Motion Studio, connected (owner screenshot)
 
