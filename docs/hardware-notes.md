@@ -15,8 +15,8 @@ Mirror of the `SPEC.md` section 4 table. Fill in during M0.
 
 | Item | Value | How observed | Date |
 |---|---|---|---|
-| RoboClaw model | 2x15a (Motion Studio device list; board label not yet read) | Motion Studio screenshot | 2026-12-27 |
-| Firmware version string | Firmware 4.2.8 per Motion Studio; command 21 string not yet read | Motion Studio Firmware Version field | 2026-12-27 |
+| RoboClaw model | 2x15A (command 21 string, USB descriptor, Motion Studio; board label not read) | Probe output, dmesg/ls, Motion Studio | 2026-12-29 |
+| Firmware version string | `USB Roboclaw 2x15a v4.2.8` | Probe output (command 21) | 2026-12-29 |
 | Host | Raspberry Pi 5 Model B Rev 1.0, Ubuntu 24.04.5 LTS, kernel 6.8.0-1068-raspi, Python 3.12.3 | Owner terminal output | 2026-12-29 |
 | Device path | `/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00` -> `/dev/ttyACM0` (cdc_acm, USB 2-2:1.0) | Owner terminal output (dmesg, ls) | 2026-12-29 |
 | Control mode | Packet Serial | Legacy Motion Studio, General Settings | 2026-12-28 |
@@ -36,8 +36,8 @@ State is one of: open, confirmed (working assumption holds), differs (hardware d
 | A4 | 73 | open | | |
 | A5 | 98, 99 | open | | |
 | A6 | 97, 161 | open (out of v0.1 scope, note only) | | |
-| A7 | 21 | open | | |
-| A8 | 24, 25, 82, 83, 100, 101 | open | | |
+| A7 | 21 | partly confirmed | String 'USB Roboclaw 2x15a v4.2.8' + LF + NUL = 27 bytes, well under 48; then 2 CRC bytes, CRC over address, command and all 27 bytes matched (B162). No extra bytes after. Behavior at the 48-byte cap not observable on this unit | 2026-12-29 |
+| A8 | 24, 25, 82, 83, 100, 101 | partly confirmed (24, 25) | Cmd 24 raw 0x00C8 = 20.0 V, cmd 25 raw 0x0015 = 2.1 V: 2 bytes, big-endian, tenths of a volt, consistent with Motion Studio (19.9 V, 2.0 to 2.3 V). Signedness not distinguishable at these values. 82, 83, 100, 101 not probed | 2026-12-29 |
 | A9 | all write commands | open | | |
 | A10 | all in-scope commands | open; applies: unit runs 4.2.8, older than the manual's 4.3.0 | | |
 
@@ -48,7 +48,7 @@ The byte vectors in `SPEC.md` section 13.1 were computed, not captured. M2 confi
 | Vector | State | Date |
 |---|---|---|
 | Request frames accepted by the unit (0xFF ack) | open | |
-| Response CRC computed over address, command, data | open | |
+| Response CRC computed over address, command, data | confirmed for reads 21, 24, 25: requests sent as `[addr, cmd]` with no CRC, responses ended in CRC16 over addr + cmd + data (B162, 6FBE, 425E) | 2026-12-29 |
 
 ## Timing measurements
 
@@ -67,6 +67,18 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 ## HIL run log
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
+
+### 2026-12-29, M0 probe on the Pi (owner terminal output)
+
+- `ls -lL` on the by-id path: `crw-rw---- root dialout 166, 0`. User is in `dialout`.
+- `python3 scratch/m0_identity.py --port /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00`, address 0x80, USB CDC. Overall ALL OK.
+- Cmd 21: sent `80 15`. Received `55 53 42 20 52 6F 62 6F 63 6C 61 77 20 32 78 31 35 61 20 76 34 2E 32 2E 38 0A 00 B1 62` (29 bytes, 1.1 ms). String `USB Roboclaw 2x15a v4.2.8`, 27 bytes including LF NUL. CRC B162 ok.
+- Cmd 24: sent `80 18`. Received `00 C8 6F BE` (0.6 ms). 200 = 20.0 V. CRC ok.
+- Cmd 25: sent `80 19`. Received `00 15 42 5E` (0.8 ms). 21 = 2.1 V. CRC ok.
+- No extra bytes after any response.
+- Round trips 0.6 to 1.1 ms over USB, single samples. Not yet a timing measurement for SPEC 10.
+- CRCs recomputed offline from the pasted bytes: all three match.
+- Firmware string differs from the manual's example format (p70 shows `RoboClaw 10.2A v4.1.11`): this unit prefixes `USB `. Parsers must not assume the string starts with `RoboClaw`.
 
 ### 2026-12-29, Pi USB enumeration (owner terminal output)
 

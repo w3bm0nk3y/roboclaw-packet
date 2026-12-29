@@ -45,13 +45,13 @@ Fill this in during milestone M0. Until then these are unknown and must not be a
 
 | Item | Value |
 |---|---|
-| RoboClaw model | TBD (read from board label and command 21) |
-| Firmware version string | TBD (command 21) |
+| RoboClaw model | 2x15A (command 21, USB descriptor, Motion Studio, 2026-12-29; board label not read) |
+| Firmware version string | `USB Roboclaw 2x15a v4.2.8` (command 21, 2026-12-29). Latest available for this hardware per legacy Motion Studio |
 | Host | Raspberry Pi, Linux, USB |
-| Device path | TBD (expected a CDC ACM device, confirm with `dmesg`) |
-| Control mode set in Motion Studio | must be Packet Serial for motion over USB (p28, p49) |
-| Packet address | TBD (default 128 / 0x80, R6 p64; Rev 5.6 p59 ties the address to packet modes 7 to 14) |
-| Motor supply voltage | TBD |
+| Device path | `/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00` -> `/dev/ttyACM0` (cdc_acm, confirmed with `dmesg`) |
+| Control mode set in Motion Studio | Packet Serial (legacy Motion Studio, 2026-12-28). Must be Packet Serial for motion over USB (p28, p49) |
+| Packet address | 128 / 0x80 (legacy Motion Studio; probe at 0x80 answered). Default 128 / 0x80 per R6 p64; Rev 5.6 p59 ties the address to packet modes 7 to 14 |
+| Motor supply voltage | 20.0 V by command 24 on a ToolkitRC AC adapter rated 19.5 V 9.23 A (no regen path; see hardware-notes). A 4S LiPo is the usual supply. Multimeter reading not taken |
 | Encoder counts, QPPS per channel | TBD (measured, p19) |
 
 Rev 5.6 covers firmware 4.1.20 and newer. The bench unit runs 4.2.8, which is newer than Rev 5.6 (2018) and older than Rev 6.0's range, so neither manual is written for it exactly. Some commands in section 8 are documented only in Rev 6.0 or differ between the two (ambiguities A11 to A17). Probe each one. Do not update firmware without the owner's decision.

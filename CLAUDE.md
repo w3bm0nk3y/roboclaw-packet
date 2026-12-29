@@ -29,7 +29,7 @@ Update this block at the end of each milestone. Work one milestone at a time (se
 
 | Milestone | State |
 |---|---|
-| M0 Bench facts | not started |
+| M0 Bench facts | done 2026-12-29 (board label and multimeter reading not taken) |
 | M1 Core codec | not started |
 | M2 Transport, client, first contact | not started |
 | M3 Telemetry | not started |
