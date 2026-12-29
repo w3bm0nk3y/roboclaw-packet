@@ -17,8 +17,8 @@ Mirror of the `SPEC.md` section 4 table. Fill in during M0.
 |---|---|---|---|
 | RoboClaw model | 2x15a (Motion Studio device list; board label not yet read) | Motion Studio screenshot | 2026-12-27 |
 | Firmware version string | Firmware 4.2.8 per Motion Studio; command 21 string not yet read | Motion Studio Firmware Version field | 2026-12-27 |
-| Host | TBD | | |
-| Device path | TBD | | |
+| Host | Raspberry Pi 5 Model B Rev 1.0, Ubuntu 24.04.5 LTS, kernel 6.8.0-1068-raspi, Python 3.12.3 | Owner terminal output | 2026-12-29 |
+| Device path | `/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00` -> `/dev/ttyACM0` (cdc_acm, USB 2-2:1.0) | Owner terminal output (dmesg, ls) | 2026-12-29 |
 | Control mode | Packet Serial | Legacy Motion Studio, General Settings | 2026-12-28 |
 | Packet address | 128 (0x80) | Legacy Motion Studio, General Settings | 2026-12-28 |
 | Motor supply voltage | ToolkitRC AC adapter (switching supply), rated 19.5 V 9.23 A output. Motion Studio reads 19.9 V. Multimeter reading not yet recorded. No battery, no voltage clamp. | Owner statement; legacy Motion Studio | 2026-12-28 |
@@ -67,6 +67,14 @@ Filled in by the A10 probe. One row per in-scope command that does not behave as
 ## HIL run log
 
 Newest entry first. One short entry per bench run: date, model, firmware string, tiers run, what passed, what differed from the manual.
+
+### 2026-12-29, Pi USB enumeration (owner terminal output)
+
+- `dmesg`: `cdc_acm 2-2:1.0: ttyACM0: USB ACM device` (seen at 146.5 s and again at 362.6 s, consistent with a replug).
+- `/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00 -> ../../ttyACM0`. The USB descriptor names the model as Roboclaw 2x15A, matching Motion Studio.
+- User `marcos-admin` is in `dialout`. Device node permissions not yet listed (the `ls -lL` was run on a wrong path).
+- ModemManager was stopped with `sudo systemctl stop ModemManager` before the check, then reported `inactive`. Whether it was running before is not recorded. A stop does not survive a reboot.
+- Host: Raspberry Pi 5 Model B Rev 1.0, Ubuntu 24.04.5 LTS, kernel 6.8.0-1068-raspi, Python 3.12.3.
 
 ### 2026-12-28, 4S battery available (owner statement)
 
